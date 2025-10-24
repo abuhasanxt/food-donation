@@ -18,7 +18,7 @@ const handleRequest=()=>{
       .then((res) => console.log(res.data));
 }
   return (
-    <div>
+    <div className="mt-30">
       <h2 className="text-xl font-bold text-center">Food Details</h2>
       <div
         key={food._id}

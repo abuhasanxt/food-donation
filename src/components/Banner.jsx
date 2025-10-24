@@ -10,7 +10,7 @@ const Banner = () => {
       >
         <div className="text space-y-4  text-center md:text-start ">
           <h1 className="text-5xl font-bold">
-            RecipeBook
+            RecipeFood
             <span className="text-orange-400"> Authentication </span>
             Template,
           </h1>

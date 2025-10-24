@@ -48,33 +48,52 @@ const AvailableFoods = () => {
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 p-4 lg:grid-cols-3 gap-5">
-              {foods.map((food) => (
-                <div
-                  key={food._id}
-                  className="p-4 bg-white shadow-md rounded-xl overflow-hidden hover:shadow-lg transition"
-                >
-                  <img
-                    src={food.img}
-                    alt="photo"
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="p-4 space-y-2">
-                    <h3 className="text-sm text-gray-600">
-                      🍔 Food Name: {food.name}
-                    </h3>
-                    <p className="text-sm text-gray-600">
-                      ⏳ Expires on:{" "}
-                      <span className="font-medium">{food.date}</span>
-                    </p>
-                    <p>🟢Status: {food.status}</p>
-                    <Link to={`/details/${food._id}`} className="btn">
-                      View Details
-                    </Link>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+                {foods.map((food) => (
+                  <div
+                    key={food._id}
+                    className="group bg-white border border-gray-100 shadow-sm rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+                  >
+                    <div className="relative">
+                      <img
+                        src={
+                          food?.img ||
+                          "https://i.ibb.co/3fJ0vDf/default-food.jpg"
+                        }
+                        alt={food.name || "Food Image"}
+                        className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+
+                      <div className="absolute top-3 right-3 bg-green-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md">
+                        {food.status}
+                      </div>
+                    </div>
+
+                    <div className="p-5 space-y-3">
+                      <h3 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
+                        🍱 {food.name}
+                      </h3>
+
+                      <p className="text-sm text-gray-600 flex items-center gap-1">
+                        ⏳ <span className="font-medium">{food.date}</span>
+                      </p>
+
+                      <div className="flex items-center justify-between pt-3">
+                        <span className="text-xs text-gray-500 italic">
+                          Shared by: {food.donorName || "Unknown"}
+                        </span>
+
+                        <Link
+                          to={`/details/${food._id}`}
+                          className="px-3 py-1.5 bg-green-500 text-white text-sm rounded-lg font-medium hover:bg-green-600 transition"
+                        >
+                          View Details
+                        </Link>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
           )}
         </>
       )}
